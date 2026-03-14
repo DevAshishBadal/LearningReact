@@ -1,20 +1,24 @@
 const FILTERS = [
-  { key: 'all', label: 'All' },
-  { key: 'active', label: 'Active' },
-  { key: 'completed', label: 'Completed' },
-  { key: 'high', label: '🔴 High' },
-  { key: 'medium', label: '🟡 Medium' },
-  { key: 'low', label: '🟢 Low' },
+  { key: "all", label: "All" },
+  { key: "active", label: "Active" },
+  { key: "completed", label: "Completed" },
+  { key: "high", label: "🔴 High" },
+  { key: "medium", label: "🟡 Medium" },
 ];
 
-export default function FilterBar({ filter, onFilterChange, onClearCompleted, hasCompleted }) {
+export default function FilterBar({
+  filter,
+  onFilterChange,
+  onClearCompleted,
+  hasCompleted,
+}) {
   return (
     <div className="filters" id="filter-bar">
       {FILTERS.map(({ key, label }) => (
         <button
           key={key}
           id={`filter-btn-${key}`}
-          className={`filter-btn ${filter === key ? 'active' : ''}`}
+          className={`filter-btn ${filter === key ? "active" : ""}`}
           onClick={() => onFilterChange(key)}
         >
           {label}
